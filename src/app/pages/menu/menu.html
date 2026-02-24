@@ -1,0 +1,25 @@
+<div class="page text-center">
+  <h1 class="title">Scegli la pizza che desideri ordinare</h1>
+  <hr class="line" />
+
+  <h2 class="subtitle">Carrello</h2>
+  <button class="btn btn-primary btn-sm" (click)="openCart()">
+    Carrello
+  </button>
+
+  <hr class="line mt-4" />
+
+  <div *ngIf="loading" class="text-center text-muted mt-4">Caricamento...</div>
+
+  <div class="row g-4 mt-2 justify-content-center" *ngIf="!loading">
+    <div class="col-12 col-md-6 col-lg-3" *ngFor="let p of pizzas">
+      <app-pizza-card [pizza]="p"></app-pizza-card>
+    </div>
+  </div>
+
+  <app-cart-modal
+    *ngIf="cartOpen"
+    (close)="closeCart()"
+    (buy)="buy()">
+  </app-cart-modal>
+</div>

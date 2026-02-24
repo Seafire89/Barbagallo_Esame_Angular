@@ -1,0 +1,34 @@
+.pizza-card {
+  border-radius: 2px;
+  border: 1px solid #e6e6e6;
+}
+
+.pizza-img {
+  height: 160px;
+  object-fit: cover;
+}
+
+.qty {
+  width: 24px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.btn-minus, .btn-plus {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: #fff;
+  border-radius: 2px;
+}
+
+.btn-minus { background: #b21f2d; }
+.btn-plus { background: #1e7e34; }
+
+.btn-elimina {
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  padding: 4px 12px;
+  border-radius: 2px;
+  background: transparent;
+}

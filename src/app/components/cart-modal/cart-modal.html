@@ -1,0 +1,26 @@
+<div class="overlay" (click)="close.emit()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <h5 class="mb-3">Carrello</h5>
+
+    <div *ngIf="cart.items.length === 0" class="text-muted small">
+      Nessun prodotto nel carrello.
+    </div>
+
+    <div *ngFor="let item of cart.items" class="row-line">
+      <div class="left">
+  <img class="thumb" [src]="item.pizza.image" [alt]="item.pizza.name">
+  <span>{{ item.pizza.name }}</span>
+</div>
+      <span class="small text-muted">
+        qt: {{ item.qty }} * {{ item.pizza.price }} = {{ item.qty * item.pizza.price }}
+      </span>
+    </div>
+
+    <div class="totale">Tot: {{ cart.totalPrice() }}</div>
+
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <button class="btn btn-danger btn-sm" (click)="close.emit()">Close</button>
+      <button class="btn btn-success btn-sm" [disabled]="cart.items.length===0" (click)="buy.emit()">Buy</button>
+    </div>
+  </div>
+</div>
